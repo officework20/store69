@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STORE69 — Интернет-магазин электроники и гаджетов</title>
+  <style>
+    :root {
+      --primary: #e52539;
+      --dark: #14213a;
+      --bg: #f3f5f8;
+      --card-bg: #ffffff;
+      --text: #14213a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .notice {
+      background: #101d36;
+      color: #cbd5e1;
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 13px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .notice span { color: #fbbf24; font-weight: 600; }
+
+    header {
+      background: var(--card-bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(20, 33, 58, 0.04);
+    }
+    .wrap {
+      max-width: 1260px;
+      margin: auto;
+      padding: 16px 20px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      flex-shrink: 0;
+    }
+    .logo b { color: var(--primary); }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--dark); }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      background: var(--primary);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    button:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .secondary { background: #edf1f7; color: var(--dark); }
+    .secondary:hover { background: #e2e8f0; filter: none; }
+
+    .hero {
+      background: radial-gradient(circle at 85% 50%, #344d7a 0%, #14213a 70%);
+      color: white;
+      border-radius: 22px;
+      padding: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .hero-content { max-width: 580px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(229, 37, 57, 0.2);
+      border: 1px solid rgba(229, 37, 57, 0.5);
+      color: #ff8a96;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.5vw, 54px);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin: 14px 0;
+    }
+    .hero p { color: #cbd5e1; font-size: 17px; margin-bottom: 24px; }
+    .hero-img {
+      width: 340px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    #catalog h2 { font-size: 26px; margin: 32px 0 16px; letter-spacing: -0.5px; }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filters button {
+      background: white;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+    }
+    .filters .active {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .muted { color: var(--muted); margin: 0; font-size: 14px; }
+    select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: var(--dark);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(20, 33, 58, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(20, 33, 58, 0.08);
+    }
+    .pic {
+      height: 180px;
+      background: #f8fafc;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .card:hover .pic img { transform: scale(1.05); }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card small { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .heart {
+      background: #f1f5f9;
+      color: var(--primary);
+      padding: 5px 10px;
+      font-size: 17px;
+      border-radius: 8px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .price {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .card-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .card-btns button { padding: 10px 8px; font-size: 13px; }
+
+    footer {
+      background: var(--dark);
+      color: #cbd5e1;
+      margin-top: 50px;
+      padding: 30px 0;
+    }
+    footer .logo { color: white; margin-bottom: 10px; }
+    footer p { margin: 6px 0; font-size: 14px; color: #94a3b8; }
+
+    dialog {
+      border: 0;
+      border-radius: 18px;
+      width: min(520px, 94vw);
+      max-height: 90dvh;
+      overflow: auto;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(2px); }
+    dialog h2 { margin-top: 0; font-size: 22px; }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .line button { padding: 6px 11px; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .actions button { flex: 1; }
+    #detailImg {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    #orderForm label { display: block; margin: 14px 0; font-weight: 600; font-size: 14px; }
+    #orderForm label[hidden] { display: none; }
+    #orderForm input, #orderForm select {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    #added { color: #16a34a; font-weight: 600; font-size: 14px; margin: 8px 0; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 28px; flex-direction: column; text-align: center; }
+      .hero-img { width: 100%; height: 180px; }
+    }
+    @media (max-width: 540px) {
+      .wrap { padding: 12px; }
+      nav { gap: 10px; }
+      .search-box { order: 3; flex-basis: 100%; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card { padding: 10px; }
+      .pic { height: 130px; }
+      .card h3 { font-size: 14px; }
+      .price { font-size: 18px; }
+      .card-btns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="notice">
+    <span>БЕСПЛАТНАЯ ДОСТАВКА</span> по всей России при заказе от 10 000 ₽ • Официальная гарантия 1 год
+  </div>
+
+  <header>
+    <nav class="wrap">
+      <a href="#" class="logo">
+        <span class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        STORE<b>69</b>
+      </a>
+
+      <div class="search-box">
+        <input id="search" placeholder="Поиск товаров (iPhone, MacBook, Sony, Watch...)" aria-label="Поиск товаров">
+      </div>
+
+      <button id="favBtn" class="secondary">♡ Избранное · 0</button>
+      <button id="cartBtn">Корзина · 0</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">ТЕХНОЛОГИИ ДЛЯ ЖИЗНИ</span>
+        <h1>Твой мир.<br>Твои технологии.</h1>
+        <p>Смартфоны, ноутбуки, звук, умные часы, игровая техника и многое другое с быстрой доставкой.</p>
+        <button onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Смотреть каталог →</button>
+      </div>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="STORE69 Электроника">
+    </section>
+
+    <section id="catalog">
+      <h2>Каталог электроники</h2>
+      <div class="filters" id="filters"></div>
+
+      <div class="toolbar">
+        <p class="muted" id="count">Товаров: 73</p>
+        <label style="font-size: 14px; font-weight: 500;">
+          Сортировка:
+          <select id="sort">
+            <option value="default">По умолчанию</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+            <option value="name">По названию</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="logo">
+        <span class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        STORE<b>69</b>
+      </div>
+      <p>Интернет-магазин современной электроники и гаджетов ООО Store69.</p>
+      <p>© 2026 STORE69. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <dialog id="cart">
+    <h2>Корзина</h2>
+    <div id="items"></div>
+    <h3 id="total" style="margin-top: 16px;"></h3>
+    <p id="added" role="status"></p>
+    <div class="actions">
+      <button class="secondary" onclick="cart.close()">Продолжить покупки</button>
+      <button id="checkoutBtn" onclick="startCheckout()">Оформить заказ</button>
+    </div>
+  </dialog>
+
+  <!-- Detail Modal -->
+  <dialog id="detail">
+    <img id="detailImg" src="" alt="">
+    <h2 id="detailTitle"></h2>
+    <p id="detailPrice" style="font-size: 22px; font-weight: 800; color: #e52539; margin: 8px 0;"></p>
+    <p id="detailBody" class="muted" style="line-height: 1.6;"></p>
+    <div class="actions">
+      <button class="secondary" onclick="detail.close()">Закрыть</button>
+      <button id="detailAdd">В корзину</button>
+    </div>
+  </dialog>
+
+  <!-- Checkout Modal -->
+  <dialog id="checkout">
+    <h2>Оформление заказа</h2>
+    <div id="review"></div>
+    <form id="orderForm">
+      <label>Имя
+        <input required name="customer" placeholder="Иван Иванов">
+      </label>
+      <label>Телефон
+        <input required type="tel" name="phone" placeholder="+7 (900) 000-00-00">
+      </label>
+      <label>Способ получения
+        <select name="delivery" id="delivery">
+          <option value="pickup">Самовывоз (Бесплатно)</option>
+          <option value="courier">Курьерская доставка</option>
+        </select>
+      </label>
+      <label id="addressLabel" hidden>Адрес доставки
+        <input name="address" id="address" placeholder="Город, улица, дом, квартира">
+      </label>
+      <div class="actions">
+        <button type="button" class="secondary" onclick="checkout.close();cart.showModal()">Назад в корзину</button>
+        <button type="submit">Подтвердить заказ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Modal -->
+  <dialog id="confirmation">
+    <h2 style="color: #16a34a;">✓ Заказ успешно сформирован</h2>
+    <p>Спасибо за покупку в <b>STORE69</b>! Менеджер свяжется с вами для подтверждения заказа.</p>
+    <div id="receipt"></div>
+    <div class="actions">
+      <button onclick="confirmation.close()">Вернуться в каталог</button>
+    </div>
+  </dialog>
+
+  <script>
+    const cart = document.getElementById('cart'),
+          detail = document.getElementById('detail'),
+          checkout = document.getElementById('checkout'),
+          confirmation = document.getElementById('confirmation');
+
+    // প্রতিটি ৭৩টি প্রোডাক্টের জন্য সম্পূর্ণ আলাদা আলাদা ছবির লিংক
+    const products = [
+      // Смартфоны (11 টি)
+      ['Смартфоны', 'Apple iPhone 16, 128 ГБ', 79990, 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Samsung Galaxy S24, 256 ГБ', 64990, 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Xiaomi Redmi Note 14', 22990, 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Apple iPhone 16 Pro, 256 ГБ', 119990, 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Apple iPhone 15, 128 ГБ', 62990, 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Samsung Galaxy S25, 256 ГБ', 89990, 'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Samsung Galaxy A55, 128 ГБ', 32990, 'https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Google Pixel 9, 128 ГБ', 69990, 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'Xiaomi 14T, 256 ГБ', 44990, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'POCO X7 Pro, 256 ГБ', 29990, 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=600&q=80'],
+      ['Смартфоны', 'HONOR 200, 256 ГБ', 34990, 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=600&q=80'],
+
+      // Ноутбуки (11 টি)
+      ['Ноутбуки', 'Apple MacBook Air 13 M3', 109990, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'ASUS VivoBook 15', 52990, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'Lenovo IdeaPad Slim 3', 44990, 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'Apple MacBook Air 15 M3', 139990, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'Apple MacBook Pro 14 M4', 189990, 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'ASUS Zenbook 14', 89990, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'Lenovo ThinkPad E14', 79990, 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'Acer Aspire 5', 54990, 'https://images.unsplash.com/photo-1504707748692-419802cf939d?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'HP Pavilion 15', 64990, 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'MSI Katana 15', 99990, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80'],
+      ['Ноутбуки', 'HUAWEI MateBook D16', 69990, 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80'],
+
+      // Наушники (13 টি)
+      ['Наушники', 'Apple AirPods 4', 14990, 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Sony WH-1000XM5', 29990, 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'JBL Tune 520BT', 4990, 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Bose QuietComfort', 34990, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Sennheiser Momentum 4', 31990, 'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Marshall Major IV', 11990, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'JBL Live 770NC', 9990, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Sony WH-CH720N', 8990, 'https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Apple AirPods Pro 2', 22990, 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Samsung Galaxy Buds3 Pro', 18990, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Sony WF-1000XM5', 23990, 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Nothing Ear', 11990, 'https://images.unsplash.com/photo-1631176093617-63490a3d785a?auto=format&fit=crop&w=600&q=80'],
+      ['Наушники', 'Xiaomi Redmi Buds 5', 3990, 'https://images.unsplash.com/photo-1598331668826-20cecc596b86?auto=format&fit=crop&w=600&q=80'],
+
+      // Фото и видео (8 টি)
+      ['Фото и видео', 'Canon EOS R50', 74990, 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80'],
+      ['Фото и видео', 'GoPro HERO12 Black', 34990, 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80'],
+      ['Фото и видео', 'Sony Alpha a6400', 89990, 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80'],
+      ['Фото и видео', 'Nikon Z30', 74990, 'https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=600&q=80'],
+      ['Фото и видео', 'Fujifilm X-T30 II', 99990, 'https://images.unsplash.com/photo-1500634245200-e5245c7574ef?auto=format&fit=crop&w=600&q=80'],
+      ['Фото и видео', 'DJI Osmo Action 4', 32990, 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=600&q=80'],
+      ['Фото и видео', 'Insta360 X4', 49990, 'https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=80'],
+      ['Фото и видео', 'Canon EOS R10', 94990, 'https://images.unsplash.com/photo-1495707902641-75cac588d2e9?auto=format&fit=crop&w=600&q=80'],
+
+      // Умные часы (7 টি)
+      ['Умные часы', 'Apple Watch Series 10', 39990, 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80'],
+      ['Умные часы', 'Samsung Galaxy Watch7', 21990, 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80'],
+      ['Умные часы', 'Apple Watch Ultra 2', 79990, 'https://images.unsplash.com/photo-1617043786394-f977fa12eddf?auto=format&fit=crop&w=600&q=80'],
+      ['Умные часы', 'Apple Watch SE', 24990, 'https://images.unsplash.com/photo-1551816230-ef5deaed4a26?auto=format&fit=crop&w=600&q=80'],
+      ['Умные часы', 'Garmin Venu 3', 44990, 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80'],
+      ['Умные часы', 'HUAWEI Watch GT 5', 19990, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80'],
+      ['Умные часы', 'Amazfit Balance', 17990, 'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&w=600&q=80'],
+
+      // Планшеты (6 টি)
+      ['Планшеты', 'Apple iPad 10, 64 ГБ', 34990, 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80'],
+      ['Планшеты', 'Apple iPad Air M2, 128 ГБ', 64990, 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=600&q=80'],
+      ['Планшеты', 'Apple iPad Pro M4, 256 ГБ', 119990, 'https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=600&q=80'],
+      ['Планшеты', 'Samsung Galaxy Tab S9 FE', 39990, 'https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?auto=format&fit=crop&w=600&q=80'],
+      ['Планшеты', 'Xiaomi Pad 6', 29990, 'https://images.unsplash.com/photo-1623126908029-58cb08a2b272?auto=format&fit=crop&w=600&q=80'],
+      ['Планшеты', 'Lenovo Tab M11', 17990, 'https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=600&q=80'],
+
+      // Игровая техника (6 টি)
+      ['Игровая техника', 'Sony PlayStation 5 Slim', 59990, 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=600&q=80'],
+      ['Игровая техника', 'Xbox Series X', 64990, 'https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=600&q=80'],
+      ['Игровая техника', 'Nintendo Switch OLED', 32990, 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=600&q=80'],
+      ['Игровая техника', 'Sony DualSense', 6990, 'https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=600&q=80'],
+      ['Игровая техника', 'Xbox Wireless Controller', 6490, 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=600&q=80'],
+      ['Игровая техника', 'Logitech G29', 29990, 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=600&q=80'],
+
+      // Аксессуары (11 টি)
+      ['Аксессуары', 'Внешний аккумулятор 20 000 мА·ч', 2990, 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Беспроводная зарядка 15 Вт', 1990, 'https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Беспроводная мышь Logitech', 2490, 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Anker Power Bank 10 000 мА·ч', 3990, 'https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'UGREEN GaN 65 Вт', 4490, 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Baseus Power Bank 30 000 мА·ч', 4990, 'https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Кабель USB-C 100 Вт', 990, 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Зарядное устройство USB-C 30 Вт', 1990, 'https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Logitech MX Master 3S', 9990, 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Logitech G305', 3990, 'https://images.unsplash.com/photo-1629429408209-1f912961dbd8?auto=format&fit=crop&w=600&q=80'],
+      ['Аксессуары', 'Razer DeathAdder V3', 6990, 'https://images.unsplash.com/photo-1613141411244-0e4ac259d217?auto=format&fit=crop&w=600&q=80']
+    ];
+
+    let category = 'Все',
+        basket = {},
+        fav = new Set(),
+        onlyFav = false;
+
+    try {
+      basket = JSON.parse(localStorage.getItem('s69cart') || '{}');
+      fav = new Set(JSON.parse(localStorage.getItem('s69fav') || '[]'));
+    } catch (e) {}
+
+    function save() {
+      try {
+        localStorage.setItem('s69cart', JSON.stringify(basket));
+        localStorage.setItem('s69fav', JSON.stringify([...fav]));
+      } catch (e) {}
+    }
+
+    function toggle(i) {
+      fav.has(i) ? fav.delete(i) : fav.add(i);
+      save();
+      render();
+    }
+
+    function details(i) {
+      const p = products[i];
+      document.getElementById('detailImg').src = p[3];
+      document.getElementById('detailImg').alt = p[1];
+      document.getElementById('detailTitle').textContent = p[1];
+      document.getElementById('detailPrice').textContent = money(p[2]);
+      document.getElementById('detailBody').textContent = 'Категория: ' + p[0] + '. Официальная гарантия 1 год, оригинальная комплектация и быстрая доставка по всей России.';
+      document.getElementById('detailAdd').onclick = () => add(i);
+      detail.showModal();
+    }
+
+    const money = n => n.toLocaleString('ru-RU') + ' ₽';
+    const cats = ['Все', ...new Set(products.map(p => p[0]))];
+
+    function render() {
+      document.getElementById('filters').innerHTML = cats.map(c =>
+        `<button class="${c === category ? 'active' : ''}" onclick="category='${c}';render()">${c}</button>`
+      ).join('');
+
+      const q = document.getElementById('search').value.toLowerCase();
+      let list = products.map((p, i) => [p, i]).filter(([p]) =>
+        (category === 'Все' || p[0] === category) &&
+        (p[0] + ' ' + p[1]).toLowerCase().includes(q)
+      );
+
+      if (onlyFav) list = list.filter(([p, i]) => fav.has(i));
+
+      const sortVal = document.getElementById('sort').value;
+      if (sortVal === 'asc') list.sort((a, b) => a[0][2] - b[0][2]);
+      if (sortVal === 'desc') list.sort((a, b) => b[0][2] - a[0][2]);
+      if (sortVal === 'name') list.sort((a, b) => a[0][1].localeCompare(b[0][1], 'ru'));
+
+      document.getElementById('favBtn').textContent = (onlyFav ? '♥' : '♡') + ' Избранное · ' + fav.size;
+      document.getElementById('count').textContent = 'Товаров: ' + list.length;
+
+      document.getElementById('grid').innerHTML = list.map(([p, i]) => `
+        <article class="card">
+          <div class="pic" onclick="details(${i})">
+            <img src="${p[3]}" alt="${p[1]}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80'">
+          </div>
+          <div class="card-meta">
+            <small>${p[0]}</small>
+            <button class="heart" aria-label="Избранное" onclick="toggle(${i})">${fav.has(i) ? '♥' : '♡'}</button>
+          </div>
+          <h3>${p[1]}</h3>
+          <div class="price">${money(p[2])}</div>
+          <div class="card-btns">
+            <button class="secondary" onclick="details(${i})">Подробнее</button>
+            <button onclick="add(${i})">В корзину</button>
+          </div>
+        </article>
+      `).join('') || '<p class="muted">Ничего не найдено</p>';
+    }
+
+    function add(i) {
+      basket[i] = (basket[i] || 0) + 1;
+      update();
+      if (detail.open) detail.close();
+      document.getElementById('added').textContent = '✓ Добавлено: ' + products[i][1];
+      if (!cart.open) cart.showModal();
+    }
+
+    function change(i, n) {
+      basket[i] += n;
+      if (basket[i] <= 0) delete basket[i];
+      update();
+    }
+
+    function update() {
+      document.getElementById('checkoutBtn').disabled = !Object.keys(basket).length;
+      save();
+      document.getElementById('cartBtn').textContent = 'Корзина · ' + Object.values(basket).reduce((a, b) => a + b, 0);
+      document.getElementById('items').innerHTML = Object.entries(basket).map(([i, n]) => `
+        <div class="line">
+          <div>
+            <strong>${products[i][1]}</strong><br>
+            <span class="muted">${money(products[i][2] * n)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="secondary" onclick="change(${i},-1)">−</button>
+            <b>${n}</b>
+            <button class="secondary" onclick="change(${i},1)">+</button>
+          </div>
+        </div>
+      `).join('') || '<p class="muted">Корзина пуста</p>';
+      document.getElementById('total').textContent = 'Итого: ' + money(Object.entries(basket).reduce((a, [i, n]) => a + products[i][2] * n, 0));
+    }
+
+    function summary() {
+      return Object.entries(basket).map(([i, n]) => `
+        <div class="line">
+          <span>${products[i][1]} × ${n}</span>
+          <strong>${money(products[i][2] * n)}</strong>
+        </div>
+      `).join('') + '<h3 style="margin-top:12px;">Итого за товары: ' + money(Object.entries(basket).reduce((a, [i, n]) => a + products[i][2] * n, 0)) + '</h3>';
+    }
+
+    function startCheckout() {
+      if (!Object.keys(basket).length) return;
+      document.getElementById('review').innerHTML = summary();
+      cart.close();
+      checkout.showModal();
+    }
+
+    document.getElementById('search').oninput = render;
+    document.getElementById('sort').onchange = render;
+    document.getElementById('favBtn').onclick = () => { onlyFav = !onlyFav; render(); };
+    document.getElementById('cartBtn').onclick = () => {
+      update();
+      document.getElementById('added').textContent = '';
+      cart.showModal();
+    };
+    document.getElementById('delivery').onchange = function() {
+      const courier = this.value === 'courier';
+      document.getElementById('addressLabel').hidden = !courier;
+      document.getElementById('address').required = courier;
+    };
+    document.getElementById('orderForm').onsubmit = function(e) {
+      e.preventDefault();
+      if (!Object.keys(basket).length) return;
+      document.getElementById('receipt').innerHTML = summary();
+      basket = {};
+      update();
+      this.reset();
+      document.getElementById('delivery').onchange();
+      checkout.close();
+      confirmation.showModal();
+    };
+
+    render();
+    update();
+  </script>
+</body>
+</html>
